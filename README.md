@@ -1,3 +1,25 @@
+# 応用編2 の版：形だけの手と自然な歩行
+
+応用編1 の版（下の章）の改良版。手首の受け具を外し、Luna の形だけの手（アクチュエータがなく、指は動かない）で箱を挟んで 1 往復運ぶ。場面ごとに脚・腰の方策を切り替える。段は、足元の周りの地面の高さ（187 点）で見分ける。テーブルの近くでは寄る方策を使う（`--switch position` で、台の中心からの距離で切り替える比較用の動き）。結果（1024 環境 × 乱数シード 3 つ）：**1 往復の完了 85.2 %（2618/3072）、36.1 秒**。シミュレーションのみで、実機では試していない。
+
+```bash
+# 評価（下の「準備」を済ませてから）
+python src/fg/own_trip.py --num-envs 1024 --seed 1
+# 動画を作る
+python src/fg/own_trip.py --num-envs 64 --seed 2 --video out/own_trip.mp4
+```
+
+| 場面 | 方策（checkpoints/） | 学習のコード |
+|---|---|---|
+| 平地を歩く | own_flat_v3.pt | src/fg/own_flat.py |
+| 段を降りる | own_stairs_v2.pt | src/fg/own_stairs.py |
+| 持ち上げる・置く間の脚 | own_stand_v2.pt | src/fg/own_stand.py |
+| その場旋回 | own_turn_v1.pt | src/fg/own_turn.py |
+| 段を上る | climb_run30_model_24692.pt | 応用編1 と同じ |
+| テーブルへ寄る・下がる | loco_run14_model_24493.pt | 応用編1 と同じ |
+
+---
+
 # Factory Generalist：ヒューマノイドによる排斥回収ケースの運搬（シミュレーション）
 
 ヒューマノイド LimX Luna（27 自由度、マニピュレータ機能非搭載の腕）を、MuJoCo ベースの学習環境 [mjlab](https://github.com/mujocolab/mjlab) でシミュレーションし、缶飲料ラインの検査室を模した区画で次の作業をさせる。
